@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+import '../services/ai_service.dart';
+
+class HomeScreen extends StatefulWidget {
+  @override
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+
+  TextEditingController controller = TextEditingController();
+  String response = "";
+
+  void askAI() async {
+    String result = await AIService.getAIResponse(controller.text);
+    setState(() {
+      response = result;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("AI Study Assistant")),
+      body: Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          children: [
+
+            TextField(
+              controller: controller,
+              decoration: InputDecoration(
+                hintText: "Enter study notes or question",
+              ),
+            ),
+
+            SizedBox(height:20),
+
+            ElevatedButton(
+              onPressed: askAI,
+              child: Text("Ask AI"),
+            ),
+
+            SizedBox(height:20),
+
+            Text(response)
+          ],
+        ),
+      ),
+    );
+  }
+}
